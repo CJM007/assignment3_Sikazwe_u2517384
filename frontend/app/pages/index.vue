@@ -1,12 +1,11 @@
 <script setup>
 const selectedCategory = ref("");
 
-// Fetch posts (with relations) and categories
 const { data: posts } = await useFetch(
-  "http://localhost:1337/api/blog-posts?populate=*"
+  "http://localhost:1337/api/blog-posts?populate=*",
 );
 const { data: categories } = await useFetch(
-  "http://localhost:1337/api/categories"
+  "http://localhost:1337/api/categories",
 );
 
 const filteredPosts = computed(() => {
@@ -14,7 +13,6 @@ const filteredPosts = computed(() => {
   if (!selectedCategory.value) return posts.value.data;
 
   return posts.value.data.filter((post) => {
-    // Strapi v5 often flattens attributes, checking both paths for safety
     const postCat =
       post.category?.name || post.attributes?.category?.data?.attributes?.name;
     return postCat === selectedCategory.value;
