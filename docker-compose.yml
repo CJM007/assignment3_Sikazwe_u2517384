@@ -1,0 +1,21 @@
+# Name: Chitambala Sikazwe | Student Number: u25173384
+version: '3.8'
+
+services:
+  strapi-backend:
+    build: ./backend
+    container_name: strapi_api
+    ports:
+      - "1337:1337"
+    environment:
+      - NODE_ENV=production
+
+  nuxt-frontend:
+    build: ./frontend
+    container_name: nuxt_blog
+    ports:
+      - "3000:3000"
+    environment:
+      - API_URL=http://strapi-backend:1337
+    depends_on:
+      - strapi-backend
